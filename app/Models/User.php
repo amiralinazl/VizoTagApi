@@ -2,31 +2,60 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    protected $fillable = [
+        'name',
+        'phone',
+        'email',
+        'password',
+        'username',
+        'role',
+        'is_verified',
+        'national_code',
+        'city',
+        'birth_date',
+        'kyc_step',
+        'birth_date',
+        'city',
+        'accepted_rules_at',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'is_verified'       => 'boolean',
+        'kyc_step'          => 'integer',
+        'accepted_rules_at' => 'datetime',
+    ];
+
+    public function business()
+    {
+        return $this->hasOne(\App\Models\Business::class);
+    }
+
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'last_password_change_at' => 'datetime',
         ];
     }
+
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function agentSales()
+    {
+        return $this->hasMany(AgentSale::class, 'agent_id');
+    }
+
 }

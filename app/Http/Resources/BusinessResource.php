@@ -15,7 +15,9 @@ class BusinessResource extends JsonResource
             'name'        => $this->name,
             'slug'        => $this->slug,
             'description' => $this->description,
-            'logo'        => $this->logo ? url(Storage::url($this->logo)) : null,
+            // چون در مدل Business.php متد catalog() تعریف شده، همین مقدار به تنهایی آدرس کامل است:
+            'catalog'     => $this->catalog,
+            'logo'        => $this->logo ? (str_starts_with($this->logo, 'http') ? $this->logo : Storage::disk('public')->url($this->logo)) : null,
             'about'       => $this->about ?? ['title' => null, 'description' => null],
             'contact'     => $this->contact ?? ['phone' => null, 'whatsapp' => null, 'address' => null],
             'social'      => $this->social ?? ['instagram' => null, 'telegram' => null, 'website' => null],

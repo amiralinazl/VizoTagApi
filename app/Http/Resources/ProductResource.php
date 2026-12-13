@@ -13,9 +13,12 @@ class ProductResource extends JsonResource
         return [
             'id'          => $this->id,
             'name'        => $this->name,
+            'category'    => $this->category, // اضافه شود
             'description' => $this->description,
-            'price'       => (int) $this->price,
-            'image'       => $this->image ? url(Storage::url($this->image)) : null,
+            'is_featured' => (bool) $this->is_featured,
+            'price'       => $this->price,
+            'image'       => $this->image ? asset('storage/' . $this->image) : null,
+            'created_at'  => $this->created_at?->toIso8601String(),
         ];
     }
 }

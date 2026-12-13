@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'zarinpal' => [
+        'merchant_id' => env('ZARINPAL_MERCHANT_ID'),
+        'sandbox'     => env('ZARINPAL_SANDBOX'),
+    ],
+
+    'smsir' => [
+        'api_key' => env('SMSIR_API_KEY'),
+    ],
+
 ];
